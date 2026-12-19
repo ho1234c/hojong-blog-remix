@@ -1,0 +1,29 @@
+---
+import { render } from "astro:content";
+import Layout from "../../layouts/Layout.astro";
+import { getPosts, formatDate } from "../../utils/posts";
+import "prismjs/themes/prism-tomorrow.min.css";
+import "../../styles/post.css";
+import "../../styles/markdown.css";
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post) => ({
+    params: { slug: post.data.slug },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+---
+
+<Layout title={post.data.title} ogImage={post.data.ogImage} type="article">
+  <div class="wrapper">
+    <h2>{post.data.title}</h2>
+    <div class="date">{formatDate(post.data.date)}</div>
+    <div>
+      <Content />
+    </div>
+  </div>
+</Layout>

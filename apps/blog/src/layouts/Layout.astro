@@ -1,0 +1,32 @@
+---
+import Header from "../components/Header.astro";
+import "../styles/global.css";
+import "../styles/layout.css";
+
+interface Props {
+  title?: string;
+  ogImage?: string;
+  type?: "website" | "article";
+}
+const { title = "hojong blog", ogImage, type = "website" } = Astro.props;
+---
+
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>{title}</title>
+    <link rel="icon" href="/favicon.ico" type="image/x-icon" />
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content="hojong blog" />
+    <meta property="og:title" content={title} />
+    {ogImage && <meta property="og:image" content={ogImage} />}
+  </head>
+  <body>
+    <Header siteTitle="hojong blog" />
+    <main>
+      <slot />
+    </main>
+  </body>
+</html>

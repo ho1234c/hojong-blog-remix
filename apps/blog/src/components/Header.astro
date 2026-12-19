@@ -1,0 +1,35 @@
+---
+import styles from "./Header.module.css";
+
+interface Props {
+  siteTitle: string;
+}
+const { siteTitle } = Astro.props;
+---
+
+<header class={styles.header} data-header>
+  <div class={styles.menu}>
+    <div class={styles["go-to-main"]}>
+      <a href="/">{siteTitle}</a>
+    </div>
+    <div class={styles["go-to-me"]}>
+      <a href="/me">About me</a>
+    </div>
+  </div>
+</header>
+
+<script>
+  // 스크롤을 내리면 헤더가 위로 숨고, 올리면 다시 나타남 (기존 동작과 동일)
+  const header = document.querySelector<HTMLElement>("[data-header]");
+  let scrollPos = 0;
+  let headerYPos = 0;
+
+  window.addEventListener("scroll", () => {
+    if (!header || window.scrollY < 0) return;
+    let nextYpos = headerYPos + (scrollPos - window.scrollY);
+    nextYpos = Math.min(0, Math.max(-80, nextYpos));
+    scrollPos = window.scrollY;
+    headerYPos = nextYpos;
+    header.style.transform = `translateY(${headerYPos}px)`;
+  });
+</script>

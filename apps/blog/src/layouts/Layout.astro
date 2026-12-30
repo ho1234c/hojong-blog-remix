@@ -9,6 +9,8 @@ interface Props {
   type?: "website" | "article";
 }
 const { title = "hojong blog", ogImage, type = "website" } = Astro.props;
+// 공유 미리보기는 상대 경로를 읽지 못할 수 있어 전체 주소로 변환
+const ogImageUrl = ogImage && new URL(ogImage, Astro.site).href;
 ---
 
 <!doctype html>
@@ -23,7 +25,7 @@ const { title = "hojong blog", ogImage, type = "website" } = Astro.props;
     <meta property="og:type" content={type} />
     <meta property="og:site_name" content="hojong blog" />
     <meta property="og:title" content={title} />
-    {ogImage && <meta property="og:image" content={ogImage} />}
+    {ogImageUrl && <meta property="og:image" content={ogImageUrl} />}
   </head>
   <body>
     <Header siteTitle="hojong blog" />

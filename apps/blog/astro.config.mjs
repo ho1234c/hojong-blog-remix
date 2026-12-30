@@ -4,6 +4,7 @@ import react from "@astrojs/react";
 import { satteri } from "@astrojs/markdown-satteri";
 
 export default defineConfig({
+  site: "https://hojong.me",
   integrations: [react()],
   markdown: {
     // 기존 블로그(marked + prismjs)와 같은 결과를 내도록 맞춤

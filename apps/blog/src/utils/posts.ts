@@ -20,8 +20,9 @@ export function formatDate(date: Date) {
 const EXCERPT_LENGTH = 150;
 
 const HTML_ENTITIES: Record<string, string> = {
-  "&lt;": "<",
-  "&gt;": ">",
+  // 설명에 HTML 태그 모양이 남으면 슬랙이 카드를 버린다는 보고가 있어 꺾쇠는 뺀다
+  "&lt;": "",
+  "&gt;": "",
   "&quot;": '"',
   "&#39;": "'",
   "&nbsp;": " ",

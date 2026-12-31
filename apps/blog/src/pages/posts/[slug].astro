@@ -1,7 +1,7 @@
 ---
 import { render } from "astro:content";
 import Layout from "../../layouts/Layout.astro";
-import { getPosts, formatDate } from "../../utils/posts";
+import { getPosts, formatDate, getExcerpt } from "../../utils/posts";
 import "prismjs/themes/prism-tomorrow.min.css";
 import "../../styles/post.css";
 import "../../styles/markdown.css";
@@ -18,7 +18,12 @@ const { post } = Astro.props;
 const { Content } = await render(post);
 ---
 
-<Layout title={post.data.title} ogImage={post.data.ogImage} type="article">
+<Layout
+  title={post.data.title}
+  description={getExcerpt(post.rendered?.html)}
+  ogImage={post.data.ogImage}
+  type="article"
+>
   <div class="wrapper">
     <h2>{post.data.title}</h2>
     <div class="date">{formatDate(post.data.date)}</div>

@@ -5,12 +5,14 @@ import "../styles/layout.css";
 
 interface Props {
   title?: string;
+  description?: string;
   ogImage?: string;
   type?: "website" | "article";
 }
-const { title = "hojong blog", ogImage, type = "website" } = Astro.props;
+const { title = "hojong blog", description, ogImage, type = "website" } = Astro.props;
 // 공유 미리보기는 상대 경로를 읽지 못할 수 있어 전체 주소로 변환
 const ogImageUrl = ogImage && new URL(ogImage, Astro.site).href;
+const pageUrl = new URL(Astro.url.pathname.replace(/(?:\/index)?\.html$|\/$/, "") || "/", Astro.site).href;
 ---
 
 <!doctype html>
@@ -25,7 +27,11 @@ const ogImageUrl = ogImage && new URL(ogImage, Astro.site).href;
     <meta property="og:type" content={type} />
     <meta property="og:site_name" content="hojong blog" />
     <meta property="og:title" content={title} />
+    <meta property="og:url" content={pageUrl} />
+    {description && <meta name="description" content={description} />}
+    {description && <meta property="og:description" content={description} />}
     {ogImageUrl && <meta property="og:image" content={ogImageUrl} />}
+    {ogImageUrl && <meta name="twitter:card" content="summary_large_image" />}
   </head>
   <body>
     <Header siteTitle="hojong blog" />
